@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L05 立體形體教學資源</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8f5e9 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #3f51b5, #1a237e);
+      color: white;
+      text-align: center;
+      padding: 48px 24px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -40px; left: -40px;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 260px; height: 260px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+    header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; }
+    header p { font-size: 1rem; opacity: 0.85; margin-bottom: 6px; }
+    header .subtitle { font-size: 0.9rem; opacity: 0.65; }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #3f51b5;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #c5cae9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid { display: grid; gap: 16px; margin-bottom: 40px; }
+    .grid-2 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 12px rgba(63,81,181,0.08);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      border: 1px solid #e8eaf6;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(63,81,181,0.15);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-pdf  { background: #fce8e6; }
+    .icon-xlsx { background: #e6f4ea; }
+    .icon-docx { background: #e8f0fe; }
+    .icon-mp4  { background: #fce8e6; }
+    .icon-mp3  { background: #fff3e0; }
+    .icon-png  { background: #f3e8fd; }
+
+    .card-body h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; color: #1a237e; }
+    .card-body p  { font-size: 0.82rem; color: #666; line-height: 1.5; }
+    .card-body .tag {
+      display: inline-block;
+      background: #e8eaf6;
+      color: #3f51b5;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .img-card {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(63,81,181,0.08);
+      border: 1px solid #e8eaf6;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .img-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(63,81,181,0.15);
+    }
+    .img-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .img-card .img-body { padding: 12px 14px; }
+    .img-card .img-body h3 { font-size: 0.88rem; font-weight: 600; color: #1a237e; }
+
+    .bloom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .bloom-card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 12px rgba(63,81,181,0.08);
+      border-left: 5px solid;
+      border-right: 1px solid #e8eaf6;
+      border-top: 1px solid #e8eaf6;
+      border-bottom: 1px solid #e8eaf6;
+    }
+    .bloom-card.memory  { border-left-color: #4caf50; }
+    .bloom-card.apply   { border-left-color: #2196f3; }
+    .bloom-card.analyze { border-left-color: #9c27b0; }
+    .bloom-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .bloom-card p  { font-size: 0.82rem; color: #666; line-height: 1.5; margin-bottom: 12px; }
+    .bloom-card .links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.8; }
+    .btn-md  { background: #e8eaf6; color: #3f51b5; }
+    .btn-doc { background: #e3f2fd; color: #1565c0; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.82rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">📐 數學 · 幾何 · 立體形體</div>
+  <h1>L05 立體形體教學資源</h1>
+  <p>3D Geometry Teaching Resources — 國小數學</p>
+  <p class="subtitle">包含授課簡報、差異化教材、測驗題目、資訊圖表與影音素材</p>
+</header>
+
+<main>
+
+  <!-- 主要教材 -->
+  <div class="section-title">📚 主要教材</div>
+  <div class="grid grid-2" style="margin-bottom:40px;">
+
+    <a class="card" href="授課簡報-3D_Geometry_Blueprints.pdf" target="_blank">
+      <div class="card-icon icon-pdf">📄</div>
+      <div class="card-body">
+        <h3>授課簡報</h3>
+        <p>3D Geometry Blueprints — 完整立體幾何概念教學投影片</p>
+        <span class="tag">PDF · 21 MB</span>
+      </div>
+    </a>
+
+    <a class="card" href="L05立體形體測驗題目（三種難度各10題）.xlsx" target="_blank">
+      <div class="card-icon icon-xlsx">📊</div>
+      <div class="card-body">
+        <h3>測驗題目總表</h3>
+        <p>三種難度各 10 題，包含詳細解析與評分標準</p>
+        <span class="tag">XLSX · 14 KB</span>
+      </div>
+    </a>
+
+    <a class="card" href="測驗題目-Geometry_Quiz.md" target="_blank">
+      <div class="card-icon icon-docx">📝</div>
+      <div class="card-body">
+        <h3>幾何測驗題目</h3>
+        <p>Geometry Quiz — 10 道選擇題含提示，適合課堂即時評量</p>
+        <span class="tag">Markdown</span>
+      </div>
+    </a>
+
+    <a class="card" href="測驗題目-Geometry_Quiz.docx" target="_blank">
+      <div class="card-icon icon-docx">📄</div>
+      <div class="card-body">
+        <h3>幾何測驗題目（Word）</h3>
+        <p>可直接列印或編輯的 Word 版本測驗卷</p>
+        <span class="tag">DOCX · 37 KB</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- 差異化教材 -->
+  <div class="section-title">🎯 差異化教材（布魯姆層次）</div>
+  <div class="bloom-grid">
+
+    <div class="bloom-card memory">
+      <h3>🟢 記憶與理解 — 基礎概念篇</h3>
+      <p>適合初學者，建立立體形體基本概念，涵蓋形狀辨識與名稱記憶。</p>
+      <div class="links">
+        <a class="btn btn-md" href="差異化教材/布魯姆-記憶與理解-基礎概念篇.md" target="_blank">Markdown</a>
+        <a class="btn btn-doc" href="差異化教材/布魯姆-記憶與理解-基礎概念篇.docx" target="_blank">Word</a>
+      </div>
+    </div>
+
+    <div class="bloom-card apply">
+      <h3>🔵 應用 — 應用大挑戰</h3>
+      <p>中階學習者，將立體幾何知識應用於生活情境與實際問題解決。</p>
+      <div class="links">
+        <a class="btn btn-md" href="差異化教材/布魯姆-應用-應用大挑戰.md" target="_blank">Markdown</a>
+        <a class="btn btn-doc" href="差異化教材/布魯姆-應用-應用大挑戰.docx" target="_blank">Word</a>
+      </div>
+    </div>
+
+    <div class="bloom-card analyze">
+      <h3>🟣 分析 — 深度探索教材</h3>
+      <p>進階學習者，深入分析立體形體的幾何性質與空間關係。</p>
+      <div class="links">
+        <a class="btn btn-md" href="差異化教材/布魯姆-分析-深度探索教材.md" target="_blank">Markdown</a>
+        <a class="btn btn-doc" href="差異化教材/布魯姆-分析-深度探索教材.docx" target="_blank">Word</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 資訊圖表 -->
+  <div class="section-title">🖼️ 資訊圖表</div>
+  <div class="grid grid-4" style="margin-bottom:40px;">
+
+    <a class="img-card" href="資訊圖表/5-1_長方體垂直與平行解密.png" target="_blank">
+      <img src="資訊圖表/5-1_長方體垂直與平行解密.png" alt="長方體垂直與平行解密" />
+      <div class="img-body"><h3>5-1 長方體垂直與平行解密</h3></div>
+    </a>
+
+    <a class="img-card" href="資訊圖表/5-2_角柱與圓柱幾何筆記.png" target="_blank">
+      <img src="資訊圖表/5-2_角柱與圓柱幾何筆記.png" alt="角柱與圓柱幾何筆記" />
+      <div class="img-body"><h3>5-2 角柱與圓柱幾何筆記</h3></div>
+    </a>
+
+    <a class="img-card" href="資訊圖表/5-3_探索角錐與圓錐的奧秘.png" target="_blank">
+      <img src="資訊圖表/5-3_探索角錐與圓錐的奧秘.png" alt="探索角錐與圓錐的奧秘" />
+      <div class="img-body"><h3>5-3 探索角錐與圓錐的奧秘</h3></div>
+    </a>
+
+    <a class="img-card" href="資訊圖表/5-4_數學小偵探球體幾何解密.png" target="_blank">
+      <img src="資訊圖表/5-4_數學小偵探球體幾何解密.png" alt="數學小偵探球體幾何解密" />
+      <div class="img-body"><h3>5-4 球體幾何解密</h3></div>
+    </a>
+
+  </div>
+
+  <!-- 影音素材 -->
+  <div class="section-title">🎬 影音素材</div>
+  <div class="grid grid-2" style="margin-bottom:40px;">
+
+    <div class="card" style="flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div class="card-icon icon-mp4">🎥</div>
+        <div class="card-body">
+          <h3>影片概覽 — 立體形體的奇幻冒險</h3>
+          <p>NotebookLM 生成的教學影片，引導學生進入立體幾何世界</p>
+          <span class="tag">MP4 · 49 MB</span>
+        </div>
+      </div>
+      <video controls style="width:100%; border-radius:10px; background:#000;">
+        <source src="影片概覽-立體形體的奇幻冒險.mp4" type="video/mp4" />
+        您的瀏覽器不支援影片播放，請<a href="影片概覽-立體形體的奇幻冒險.mp4">點此下載</a>。
+      </video>
+    </div>
+
+    <div class="card" style="flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div class="card-icon icon-mp3">🎵</div>
+        <div class="card-body">
+          <h3>音訊總覽 — 幾何撐起羅浮宮</h3>
+          <p>NotebookLM Podcast 風格音訊，以故事方式介紹立體幾何</p>
+          <span class="tag">MP3 · 39 MB</span>
+        </div>
+      </div>
+      <audio controls style="width:100%; border-radius:10px;">
+        <source src="音訊總覽-幾何撐起羅浮宮.mp3" type="audio/mp3" />
+        您的瀏覽器不支援音訊播放，請<a href="音訊總覽-幾何撐起羅浮宮.mp3">點此下載</a>。
+      </audio>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>L05 立體形體教學資源 · 由 NotebookLM + Claude 自動生成 · 2025</p>
+</footer>
+
+</body>
+</html>
